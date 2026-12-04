@@ -124,8 +124,10 @@ TR48 满足 S2 三项；滚动40 W365 CI 跨零未过。两箱体 W365 总增量
 |---|---|---|
 | TREND 退出触发 | 连续 2 根收盘回冻结箱体，或结构反转（DN: HH&HL；UP: LH&LL，3,3 分形摆动，摆动根≥TREND 进入根、确认根≤当根） | 价格跌破滚动极值再减缓冲（多头 c<lo−buf_atr·atr；#19 部分成立，退出偏宽）＋ TREND→RECLAIM 退出段（L151–156，不调守卫） |
 | BREAKOUT 超时 | 40 根未收回未确认 EXPIRE | bo_max=16 硬上限（held≥bo_max 必回 RANGE，原型 L147） |
-| RECLAIM | 4 根内收盘回箱体（5–40 根 LATE_RECLAIM） | RECLAIM 过渡态（原型四态之一） |
-| 守卫作用 | 无 bg 守卫等价物（TREND 确认=回踩触带+新极值） | bg_blocks 只挡 BREAKOUT→TREND 进场（trend_ok 调用），不挡退出；min_stay/NaN 前置守卫为全分支前置 return（我方维持主张） |
+| RECLAIM | 4 根内收盘回箱体（5–40 根 LATE_RECLAIM）——我方重构的计时收回定义，与豆包原型不同（见下校正②） | RECLAIM 为单帧过渡态，直接回 RANGE，无 4 根计时（豆包 §18.16 校正） |
+| 守卫作用 | 无 bg 守卫等价物（TREND 确认=回踩触带+新极值） | bg_blocks 同时挡 RANGE→BREAKOUT 与 BREAKOUT→TREND 进场（豆包 §18.16 校正；我方原表称只挡 trend_ok 范围偏窄），不挡退出；min_stay/NaN 前置守卫为全分支前置 return（我方维持主张） |
+
+**§18.16 两处校正（2026-12-04 晚，我方接受并已修正上表）**：① bg_blocks 作用范围：同时挡 RANGE→BREAKOUT 与 BREAKOUT→TREND 两段进场，我方原表「只挡 BREAKOUT→TREND 进场（trend_ok 调用）」范围偏窄，已修正。② RECLAIM 定义：豆包原型为单帧过渡态直接回 RANGE、无 4 根计时；我方「4 根内收回/LATE_RECLAIM 5–40 根」是我方 v10 重构的计时定义，与原型不符——差异显名：我方读数建于重构定义之上，T1 须按校正后官方定义（单帧 RECLAIM）对照复跑，我方重构与原型的 RECLAIM 语义差须在 T1 读数中单列披露。
 | 状态时点 | state[i]=bar i 收盘后状态，退出当根=RANGE | 原型逐根转移（T1 以官方引擎为准） |
 
 +127.4R（及本节复算值）建于我方重构退出之上，与豆包 #147 读数（其引擎/退出定义）不可直接并列——勘误③接受，T1 须以官方退出定义复跑后才可比。
