@@ -1,0 +1,44 @@
+{
+ "BTC_5m": {
+  "bars": 624,
+  "first": 1796256000,
+  "last": 1796442900,
+  "overlap_vs_shipped": 620,
+  "ohlc_diff": 0
+ },
+ "BTC_15m": {
+  "bars": 208,
+  "first": 1796256000,
+  "last": 1796442300,
+  "overlap_vs_shipped": 206,
+  "ohlc_diff": 0
+ },
+ "BTC_1h": {
+  "bars": 52,
+  "first": 1796256000,
+  "last": 1796439600,
+  "overlap_vs_shipped": 51,
+  "ohlc_diff": 0
+ },
+ "ETH_5m": {
+  "bars": 624,
+  "first": 1796256000,
+  "last": 1796442900,
+  "overlap_vs_shipped": 620,
+  "ohlc_diff": 0
+ },
+ "ETH_15m": {
+  "bars": 208,
+  "first": 1796256000,
+  "last": 1796442300,
+  "overlap_vs_shipped": 206,
+  "ohlc_diff": 0
+ },
+ "ETH_1h": {
+  "bars": 52,
+  "first": 1796256000,
+  "last": 1796439600,
+  "overlap_vs_shipped": 51,
+  "ohlc_diff": 0
+ }
+}
