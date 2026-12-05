@@ -1,0 +1,2625 @@
+{
+ "meta": {
+  "task": "PA 独立版接管腿 v2 四构造回测（双箱体、成本 B、S2、12-03/04/05 case）",
+  "generated_utc": "2026-12-05T02:13:28Z",
+  "data_end_utc": "2026-12-05T02:00:00Z",
+  "sample_start_utc": "2023-01-01T00:00:00Z",
+  "cap_utc": "2026-12-05T10:00:00Z",
+  "params": {
+   "cost_b": "cost_R=(0.0011248+0.0001*hold_h/8)*entry/risk",
+   "bootstrap_B": 5000,
+   "bootstrap_seed": 20261205,
+   "bootstrap_cluster": "SM事件（构造合格事件宇宙，含零成交）",
+   "rng_order": "box tr48->roll40; construct V1,V2-A,V2-B,V2-C,V2-D; scope full,y2023,y2024,y2025,y2026,w365,oos60",
+   "double_touch": "开盘越界先成交；根内双触止损优先；触及 >=/<=",
+   "w365": "entry_close > END-365d",
+   "oos60": "entry_close > END-60d"
+  },
+  "data_qa": {
+   "BTC": {
+    "n_bars": 244400,
+    "first": "2019-12-16T06:00:00Z",
+    "last_close": "2026-12-05T02:00:00Z",
+    "overlap_n": 44,
+    "overlap_mismatch": 0,
+    "gap_count": 0,
+    "gaps": [],
+    "v5_n": 115368,
+    "v6_n": 126572,
+    "v6_last_open": "2026-11-09T10:45:00Z",
+    "fetch_now_utc": "2026-12-05T02:10:37Z",
+    "fetched": 2505,
+    "dropped_unclosed": 1,
+    "fetch_last_closed": "2026-12-05T01:45:00Z",
+    "cap_utc": "2026-12-05T10:00:00Z",
+    "dropped_after_cap": 0
+   },
+   "ETH": {
+    "n_bars": 243560,
+    "first": "2019-12-25T00:00:00Z",
+    "last_close": "2026-12-05T02:00:00Z",
+    "overlap_n": 44,
+    "overlap_mismatch": 0,
+    "gap_count": 0,
+    "gaps": [],
+    "v5_n": 114528,
+    "v6_n": 126572,
+    "v6_last_open": "2026-11-09T10:45:00Z",
+    "fetch_now_utc": "2026-12-05T02:11:45Z",
+    "fetched": 2505,
+    "dropped_unclosed": 1,
+    "fetch_last_closed": "2026-12-05T01:45:00Z",
+    "cap_utc": "2026-12-05T10:00:00Z",
+    "dropped_after_cap": 0
+   }
+  }
+ },
+ "variant_count": 9,
+ "variant_breakdown": "4 构造 x2 箱体=8 + V1 对照重算 1 = 9 项",
+ "qa_replication_lag_sm_a": {
+  "ref_net_sum_doubao_tr48_orig": -403.131478,
+  "ref_n": 1233,
+  "ref_data_end_utc": "2026-12-04T11:30:00Z",
+  "replicated_net_sum": -403.131478,
+  "replicated_n": 1233,
+  "diff_sum": 0.0,
+  "note": "本轮数据末端晚于 lag_sm_a（其末端见 ref_data_end_utc），orig_pooled 含新增尾部事件，差值应仅来自尾部新增；另以 ref 末端截断复算见 replicated_truncated",
+  "replicated_truncated_net_sum": -403.131478,
+  "replicated_truncated_n": 1233,
+  "truncated_diff_sum": 0.0
+ },
+ "results": {
+  "tr48": {
+   "V1": {
+    "funnel": {
+     "n_eligible_events": 1304,
+     "n_filled": 1304,
+     "outcome_mix_all": {
+      "trend_exit": 344,
+      "target2R": 301,
+      "stop": 604,
+      "timeout": 55
+     },
+     "outcome_mix_filled": {
+      "trend_exit": 344,
+      "target2R": 301,
+      "stop": 604,
+      "timeout": 55
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 1304,
+      "sum": -275.339674,
+      "mean": -0.21115,
+      "win_rate": 0.333589,
+      "avg_win": 1.359622,
+      "avg_loss": -0.99744,
+      "bootstrap": {
+       "n_clusters": 1304,
+       "sum_ci95": [
+        -363.662577,
+        -186.133691
+       ],
+       "mean_ci95": [
+        -0.278882,
+        -0.142741
+       ]
+      }
+     },
+     "y2023": {
+      "n": 307,
+      "sum": -75.986885,
+      "mean": -0.247514,
+      "win_rate": 0.312704,
+      "avg_win": 1.457551,
+      "avg_loss": -1.023279,
+      "bootstrap": {
+       "n_clusters": 307,
+       "sum_ci95": [
+        -118.672166,
+        -32.687494
+       ],
+       "mean_ci95": [
+        -0.386554,
+        -0.106474
+       ]
+      }
+     },
+     "y2024": {
+      "n": 355,
+      "sum": -81.688888,
+      "mean": -0.23011,
+      "win_rate": 0.315493,
+      "avg_win": 1.371349,
+      "avg_loss": -0.96823,
+      "bootstrap": {
+       "n_clusters": 355,
+       "sum_ci95": [
+        -124.996343,
+        -36.253475
+       ],
+       "mean_ci95": [
+        -0.352102,
+        -0.102122
+       ]
+      }
+     },
+     "y2025": {
+      "n": 333,
+      "sum": -68.100059,
+      "mean": -0.204505,
+      "win_rate": 0.342342,
+      "avg_win": 1.312179,
+      "avg_loss": -0.994011,
+      "bootstrap": {
+       "n_clusters": 333,
+       "sum_ci95": [
+        -111.707658,
+        -22.958543
+       ],
+       "mean_ci95": [
+        -0.335458,
+        -0.068945
+       ]
+      }
+     },
+     "y2026": {
+      "n": 309,
+      "sum": -49.563842,
+      "mean": -0.160401,
+      "win_rate": 0.365696,
+      "avg_win": 1.312664,
+      "avg_loss": -1.009668,
+      "bootstrap": {
+       "n_clusters": 309,
+       "sum_ci95": [
+        -90.853218,
+        -6.792931
+       ],
+       "mean_ci95": [
+        -0.294023,
+        -0.021984
+       ]
+      }
+     },
+     "w365": {
+      "n": 336,
+      "sum": -53.998229,
+      "mean": -0.160709,
+      "win_rate": 0.360119,
+      "avg_win": 1.345153,
+      "avg_loss": -1.008194,
+      "bootstrap": {
+       "n_clusters": 336,
+       "sum_ci95": [
+        -99.711668,
+        -10.430839
+       ],
+       "mean_ci95": [
+        -0.296761,
+        -0.031044
+       ]
+      }
+     },
+     "oos60": {
+      "n": 49,
+      "sum": -6.077272,
+      "mean": -0.124026,
+      "win_rate": 0.428571,
+      "avg_win": 1.089483,
+      "avg_loss": -1.034157,
+      "bootstrap": {
+       "n_clusters": 49,
+       "sum_ci95": [
+        -21.646668,
+        10.250293
+       ],
+       "mean_ci95": [
+        -0.441769,
+        0.20919
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 336,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.296761,
+      -0.031044
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.124026,
+     "item3_oos60_n": 49,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 675,
+      "sum": -177.8873,
+      "mean": -0.263537
+     },
+     "ETH": {
+      "n": 629,
+      "sum": -97.452374,
+      "mean": -0.154932
+     }
+    }
+   },
+   "V2-A": {
+    "funnel": {
+     "n_eligible_events": 4646,
+     "n_filled": 4636,
+     "outcome_mix_all": {
+      "stop": 2286,
+      "target2R": 1380,
+      "event_end": 959,
+      "open_at_data_end": 10,
+      "timeout": 11
+     },
+     "outcome_mix_filled": {
+      "stop": 2286,
+      "target2R": 1380,
+      "event_end": 959,
+      "timeout": 11
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 10,
+     "n_invalid_risk": 0,
+     "filled_by_event_trend_confirmed": {
+      "confirmed": 1304,
+      "not_confirmed": 3332
+     },
+     "filled_sum_by_event_trend_confirmed": {
+      "confirmed": 916.775739,
+      "not_confirmed": -3808.562102
+     }
+    },
+    "scopes": {
+     "full": {
+      "n": 4636,
+      "sum": -2891.786362,
+      "mean": -0.623768,
+      "win_rate": 0.304142,
+      "avg_win": 1.359465,
+      "avg_loss": -1.490586,
+      "bootstrap": {
+       "n_clusters": 4646,
+       "sum_ci95": [
+        -3077.555118,
+        -2704.38608
+       ],
+       "mean_ci95": [
+        -0.663611,
+        -0.583366
+       ]
+      }
+     },
+     "y2023": {
+      "n": 1213,
+      "sum": -979.252541,
+      "mean": -0.807298,
+      "win_rate": 0.278648,
+      "avg_win": 1.23791,
+      "avg_loss": -1.597333,
+      "bootstrap": {
+       "n_clusters": 1215,
+       "sum_ci95": [
+        -1074.777621,
+        -880.037209
+       ],
+       "mean_ci95": [
+        -0.886358,
+        -0.725402
+       ]
+      }
+     },
+     "y2024": {
+      "n": 1171,
+      "sum": -595.669824,
+      "mean": -0.508685,
+      "win_rate": 0.320239,
+      "avg_win": 1.41376,
+      "avg_loss": -1.414359,
+      "bootstrap": {
+       "n_clusters": 1174,
+       "sum_ci95": [
+        -686.359507,
+        -502.566634
+       ],
+       "mean_ci95": [
+        -0.586009,
+        -0.429175
+       ]
+      }
+     },
+     "y2025": {
+      "n": 1104,
+      "sum": -570.963955,
+      "mean": -0.517177,
+      "win_rate": 0.324275,
+      "avg_win": 1.401475,
+      "avg_loss": -1.437925,
+      "bootstrap": {
+       "n_clusters": 1107,
+       "sum_ci95": [
+        -662.17747,
+        -480.521017
+       ],
+       "mean_ci95": [
+        -0.599728,
+        -0.435469
+       ]
+      }
+     },
+     "y2026": {
+      "n": 1148,
+      "sum": -745.900042,
+      "mean": -0.649739,
+      "win_rate": 0.295296,
+      "avg_win": 1.376234,
+      "avg_loss": -1.498694,
+      "bootstrap": {
+       "n_clusters": 1150,
+       "sum_ci95": [
+        -839.104551,
+        -650.146369
+       ],
+       "mean_ci95": [
+        -0.730126,
+        -0.566589
+       ]
+      }
+     },
+     "w365": {
+      "n": 1240,
+      "sum": -783.556846,
+      "mean": -0.631901,
+      "win_rate": 0.301613,
+      "avg_win": 1.380372,
+      "avg_loss": -1.500942,
+      "bootstrap": {
+       "n_clusters": 1242,
+       "sum_ci95": [
+        -880.435463,
+        -682.157472
+       ],
+       "mean_ci95": [
+        -0.710425,
+        -0.550147
+       ]
+      }
+     },
+     "oos60": {
+      "n": 192,
+      "sum": -113.275173,
+      "mean": -0.589975,
+      "win_rate": 0.286458,
+      "avg_win": 1.419641,
+      "avg_loss": -1.396755,
+      "bootstrap": {
+       "n_clusters": 194,
+       "sum_ci95": [
+        -150.899299,
+        -74.320608
+       ],
+       "mean_ci95": [
+        -0.784966,
+        -0.387092
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 1240,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.710425,
+      -0.550147
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.589975,
+     "item3_oos60_n": 192,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 2341,
+      "sum": -1681.349657,
+      "mean": -0.718219
+     },
+     "ETH": {
+      "n": 2295,
+      "sum": -1210.436706,
+      "mean": -0.527423
+     }
+    }
+   },
+   "V2-B": {
+    "funnel": {
+     "n_eligible_events": 1304,
+     "n_filled": 1148,
+     "outcome_mix_all": {
+      "trend_exit": 250,
+      "target2R": 283,
+      "stop": 587,
+      "no_fill_timeout": 50,
+      "no_fill_trend_exit": 106,
+      "timeout": 28
+     },
+     "outcome_mix_filled": {
+      "trend_exit": 250,
+      "target2R": 283,
+      "stop": 587,
+      "timeout": 28
+     },
+     "n_no_fill": 156,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 1148,
+      "sum": -335.301023,
+      "mean": -0.292074,
+      "win_rate": 0.326655,
+      "avg_win": 1.364558,
+      "avg_loss": -1.095744,
+      "bootstrap": {
+       "n_clusters": 1304,
+       "sum_ci95": [
+        -418.018286,
+        -253.994788
+       ],
+       "mean_ci95": [
+        -0.36349,
+        -0.221455
+       ]
+      }
+     },
+     "y2023": {
+      "n": 268,
+      "sum": -104.097453,
+      "mean": -0.388423,
+      "win_rate": 0.30597,
+      "avg_win": 1.358498,
+      "avg_loss": -1.158571,
+      "bootstrap": {
+       "n_clusters": 307,
+       "sum_ci95": [
+        -143.591241,
+        -61.645297
+       ],
+       "mean_ci95": [
+        -0.537914,
+        -0.229126
+       ]
+      }
+     },
+     "y2024": {
+      "n": 307,
+      "sum": -97.628026,
+      "mean": -0.318007,
+      "win_rate": 0.289902,
+      "avg_win": 1.42614,
+      "avg_loss": -1.030067,
+      "bootstrap": {
+       "n_clusters": 355,
+       "sum_ci95": [
+        -140.96726,
+        -55.497729
+       ],
+       "mean_ci95": [
+        -0.457388,
+        -0.181415
+       ]
+      }
+     },
+     "y2025": {
+      "n": 297,
+      "sum": -63.399044,
+      "mean": -0.213465,
+      "win_rate": 0.353535,
+      "avg_win": 1.395542,
+      "avg_loss": -1.093391,
+      "bootstrap": {
+       "n_clusters": 333,
+       "sum_ci95": [
+        -107.173937,
+        -20.149708
+       ],
+       "mean_ci95": [
+        -0.360067,
+        -0.067172
+       ]
+      }
+     },
+     "y2026": {
+      "n": 276,
+      "sum": -70.1765,
+      "mean": -0.254263,
+      "win_rate": 0.358696,
+      "avg_win": 1.281352,
+      "avg_loss": -1.113166,
+      "bootstrap": {
+       "n_clusters": 309,
+       "sum_ci95": [
+        -111.295266,
+        -29.352041
+       ],
+       "mean_ci95": [
+        -0.402403,
+        -0.106358
+       ]
+      }
+     },
+     "w365": {
+      "n": 301,
+      "sum": -72.701324,
+      "mean": -0.241533,
+      "win_rate": 0.362126,
+      "avg_win": 1.302729,
+      "avg_loss": -1.118223,
+      "bootstrap": {
+       "n_clusters": 336,
+       "sum_ci95": [
+        -115.338639,
+        -28.442259
+       ],
+       "mean_ci95": [
+        -0.382141,
+        -0.094194
+       ]
+      }
+     },
+     "oos60": {
+      "n": 46,
+      "sum": -8.307804,
+      "mean": -0.180604,
+      "win_rate": 0.434783,
+      "avg_win": 1.051988,
+      "avg_loss": -1.128752,
+      "bootstrap": {
+       "n_clusters": 49,
+       "sum_ci95": [
+        -24.465852,
+        8.089791
+       ],
+       "mean_ci95": [
+        -0.535304,
+        0.177679
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 301,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.382141,
+      -0.094194
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.180604,
+     "item3_oos60_n": 46,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 598,
+      "sum": -226.922053,
+      "mean": -0.379468
+     },
+     "ETH": {
+      "n": 550,
+      "sum": -108.37897,
+      "mean": -0.197053
+     }
+    }
+   },
+   "V2-C": {
+    "funnel": {
+     "n_eligible_events": 1304,
+     "n_filled": 379,
+     "outcome_mix_all": {
+      "no_trigger": 925,
+      "target2R": 128,
+      "stop": 129,
+      "trend_exit": 122
+     },
+     "outcome_mix_filled": {
+      "target2R": 128,
+      "stop": 129,
+      "trend_exit": 122
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 925,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 379,
+      "sum": 69.442963,
+      "mean": 0.183227,
+      "win_rate": 0.456464,
+      "avg_win": 1.426755,
+      "avg_loss": -0.861095,
+      "bootstrap": {
+       "n_clusters": 1304,
+       "sum_ci95": [
+        20.241292,
+        116.792977
+       ],
+       "mean_ci95": [
+        0.053066,
+        0.307989
+       ]
+      }
+     },
+     "y2023": {
+      "n": 74,
+      "sum": 27.154741,
+      "mean": 0.366956,
+      "win_rate": 0.554054,
+      "avg_win": 1.355208,
+      "avg_loss": -0.860873,
+      "bootstrap": {
+       "n_clusters": 307,
+       "sum_ci95": [
+        5.660045,
+        49.176503
+       ],
+       "mean_ci95": [
+        0.082807,
+        0.654934
+       ]
+      }
+     },
+     "y2024": {
+      "n": 97,
+      "sum": 2.292867,
+      "mean": 0.023638,
+      "win_rate": 0.371134,
+      "avg_win": 1.548132,
+      "avg_loss": -0.876064,
+      "bootstrap": {
+       "n_clusters": 355,
+       "sum_ci95": [
+        -22.078295,
+        27.255831
+       ],
+       "mean_ci95": [
+        -0.22641,
+        0.279444
+       ]
+      }
+     },
+     "y2025": {
+      "n": 112,
+      "sum": 23.639917,
+      "mean": 0.211071,
+      "win_rate": 0.464286,
+      "avg_win": 1.465806,
+      "avg_loss": -0.876367,
+      "bootstrap": {
+       "n_clusters": 333,
+       "sum_ci95": [
+        -2.436842,
+        51.142369
+       ],
+       "mean_ci95": [
+        -0.021943,
+        0.45739
+       ]
+      }
+     },
+     "y2026": {
+      "n": 96,
+      "sum": 16.35544,
+      "mean": 0.170369,
+      "win_rate": 0.458333,
+      "avg_win": 1.347962,
+      "avg_loss": -0.826055,
+      "bootstrap": {
+       "n_clusters": 309,
+       "sum_ci95": [
+        -6.631235,
+        39.634848
+       ],
+       "mean_ci95": [
+        -0.069314,
+        0.414268
+       ]
+      }
+     },
+     "w365": {
+      "n": 98,
+      "sum": 17.10666,
+      "mean": 0.174558,
+      "win_rate": 0.459184,
+      "avg_win": 1.358979,
+      "avg_loss": -0.831083,
+      "bootstrap": {
+       "n_clusters": 336,
+       "sum_ci95": [
+        -6.143623,
+        40.63607
+       ],
+       "mean_ci95": [
+        -0.066317,
+        0.411995
+       ]
+      }
+     },
+     "oos60": {
+      "n": 14,
+      "sum": 5.481554,
+      "mean": 0.39154,
+      "win_rate": 0.5,
+      "avg_win": 1.577795,
+      "avg_loss": -0.794716,
+      "bootstrap": {
+       "n_clusters": 49,
+       "sum_ci95": [
+        -3.557425,
+        15.476438
+       ],
+       "mean_ci95": [
+        -0.273894,
+        1.096658
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 98,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.066317,
+      0.411995
+     ],
+     "item3_oos60_mean_gt_0": true,
+     "item3_oos60_mean": 0.39154,
+     "item3_oos60_n": 14,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 208,
+      "sum": 49.891121,
+      "mean": 0.239861
+     },
+     "ETH": {
+      "n": 171,
+      "sum": 19.551842,
+      "mean": 0.114338
+     }
+    }
+   },
+   "V2-D": {
+    "funnel": {
+     "n_eligible_events": 1304,
+     "n_filled": 294,
+     "outcome_mix_all": {
+      "no_trigger": 1010,
+      "stop": 151,
+      "target2R": 87,
+      "trend_exit": 56
+     },
+     "outcome_mix_filled": {
+      "stop": 151,
+      "target2R": 87,
+      "trend_exit": 56
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 1010,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 294,
+      "sum": -52.339778,
+      "mean": -0.178026,
+      "win_rate": 0.35034,
+      "avg_win": 1.534536,
+      "avg_loss": -1.101555,
+      "bootstrap": {
+       "n_clusters": 1304,
+       "sum_ci95": [
+        -96.016826,
+        -5.999294
+       ],
+       "mean_ci95": [
+        -0.327274,
+        -0.020283
+       ]
+      }
+     },
+     "y2023": {
+      "n": 97,
+      "sum": -34.519617,
+      "mean": -0.355872,
+      "win_rate": 0.319588,
+      "avg_win": 1.535192,
+      "avg_loss": -1.244099,
+      "bootstrap": {
+       "n_clusters": 307,
+       "sum_ci95": [
+        -61.036412,
+        -7.388802
+       ],
+       "mean_ci95": [
+        -0.622424,
+        -0.077472
+       ]
+      }
+     },
+     "y2024": {
+      "n": 74,
+      "sum": 2.381637,
+      "mean": 0.032184,
+      "win_rate": 0.391892,
+      "avg_win": 1.589385,
+      "avg_loss": -0.971345,
+      "bootstrap": {
+       "n_clusters": 355,
+       "sum_ci95": [
+        -19.12225,
+        25.351328
+       ],
+       "mean_ci95": [
+        -0.263533,
+        0.343273
+       ]
+      }
+     },
+     "y2025": {
+      "n": 60,
+      "sum": -9.859278,
+      "mean": -0.164321,
+      "win_rate": 0.333333,
+      "avg_win": 1.474038,
+      "avg_loss": -0.983501,
+      "bootstrap": {
+       "n_clusters": 333,
+       "sum_ci95": [
+        -28.893633,
+        9.46714
+       ],
+       "mean_ci95": [
+        -0.47138,
+        0.16006
+       ]
+      }
+     },
+     "y2026": {
+      "n": 63,
+      "sum": -10.342519,
+      "mean": -0.164167,
+      "win_rate": 0.365079,
+      "avg_win": 1.5171,
+      "avg_loss": -1.130895,
+      "bootstrap": {
+       "n_clusters": 309,
+       "sum_ci95": [
+        -30.656567,
+        11.38458
+       ],
+       "mean_ci95": [
+        -0.483517,
+        0.186132
+       ]
+      }
+     },
+     "w365": {
+      "n": 66,
+      "sum": -12.750449,
+      "mean": -0.193189,
+      "win_rate": 0.348485,
+      "avg_win": 1.5171,
+      "avg_loss": -1.107994,
+      "bootstrap": {
+       "n_clusters": 336,
+       "sum_ci95": [
+        -33.602414,
+        8.735715
+       ],
+       "mean_ci95": [
+        -0.507802,
+        0.134472
+       ]
+      }
+     },
+     "oos60": {
+      "n": 9,
+      "sum": -8.10966,
+      "mean": -0.901073,
+      "win_rate": 0.111111,
+      "avg_win": 1.318335,
+      "avg_loss": -1.178499,
+      "bootstrap": {
+       "n_clusters": 49,
+       "sum_ci95": [
+        -15.152222,
+        -1.476413
+       ],
+       "mean_ci95": [
+        -1.300466,
+        -0.240266
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 66,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.507802,
+      0.134472
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.901073,
+     "item3_oos60_n": 9,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 152,
+      "sum": -15.629039,
+      "mean": -0.102823
+     },
+     "ETH": {
+      "n": 142,
+      "sum": -36.710739,
+      "mean": -0.258526
+     }
+    }
+   }
+  },
+  "roll40": {
+   "V1": {
+    "funnel": {
+     "n_eligible_events": 875,
+     "n_filled": 875,
+     "outcome_mix_all": {
+      "trend_exit": 246,
+      "target2R": 200,
+      "stop": 396,
+      "timeout": 33
+     },
+     "outcome_mix_filled": {
+      "trend_exit": 246,
+      "target2R": 200,
+      "stop": 396,
+      "timeout": 33
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 875,
+      "sum": -148.297502,
+      "mean": -0.169483,
+      "win_rate": 0.344,
+      "avg_win": 1.334832,
+      "avg_loss": -0.958331,
+      "bootstrap": {
+       "n_clusters": 875,
+       "sum_ci95": [
+        -216.848371,
+        -75.753333
+       ],
+       "mean_ci95": [
+        -0.247827,
+        -0.086575
+       ]
+      }
+     },
+     "y2023": {
+      "n": 152,
+      "sum": -15.08825,
+      "mean": -0.099265,
+      "win_rate": 0.342105,
+      "avg_win": 1.460396,
+      "avg_loss": -0.910289,
+      "bootstrap": {
+       "n_clusters": 152,
+       "sum_ci95": [
+        -44.23982,
+        14.083016
+       ],
+       "mean_ci95": [
+        -0.291051,
+        0.092651
+       ]
+      }
+     },
+     "y2024": {
+      "n": 238,
+      "sum": -47.428058,
+      "mean": -0.199278,
+      "win_rate": 0.331933,
+      "avg_win": 1.319534,
+      "avg_loss": -0.953907,
+      "bootstrap": {
+       "n_clusters": 238,
+       "sum_ci95": [
+        -83.692109,
+        -10.105322
+       ],
+       "mean_ci95": [
+        -0.351648,
+        -0.042459
+       ]
+      }
+     },
+     "y2025": {
+      "n": 267,
+      "sum": -60.170537,
+      "mean": -0.225358,
+      "win_rate": 0.325843,
+      "avg_win": 1.288296,
+      "avg_loss": -0.956957,
+      "bootstrap": {
+       "n_clusters": 267,
+       "sum_ci95": [
+        -98.067647,
+        -22.982415
+       ],
+       "mean_ci95": [
+        -0.367295,
+        -0.086076
+       ]
+      }
+     },
+     "y2026": {
+      "n": 218,
+      "sum": -25.610657,
+      "mean": -0.11748,
+      "win_rate": 0.380734,
+      "avg_win": 1.319504,
+      "avg_loss": -1.000959,
+      "bootstrap": {
+       "n_clusters": 218,
+       "sum_ci95": [
+        -62.309032,
+        10.084004
+       ],
+       "mean_ci95": [
+        -0.285821,
+        0.046257
+       ]
+      }
+     },
+     "w365": {
+      "n": 229,
+      "sum": -31.233319,
+      "mean": -0.13639,
+      "win_rate": 0.375546,
+      "avg_win": 1.317876,
+      "avg_loss": -1.010984,
+      "bootstrap": {
+       "n_clusters": 229,
+       "sum_ci95": [
+        -69.13103,
+        4.867866
+       ],
+       "mean_ci95": [
+        -0.301882,
+        0.021257
+       ]
+      }
+     },
+     "oos60": {
+      "n": 32,
+      "sum": 3.543489,
+      "mean": 0.110734,
+      "win_rate": 0.5,
+      "avg_win": 1.100317,
+      "avg_loss": -0.878849,
+      "bootstrap": {
+       "n_clusters": 32,
+       "sum_ci95": [
+        -8.917749,
+        16.715366
+       ],
+       "mean_ci95": [
+        -0.27868,
+        0.522355
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 229,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.301882,
+      0.021257
+     ],
+     "item3_oos60_mean_gt_0": true,
+     "item3_oos60_mean": 0.110734,
+     "item3_oos60_n": 32,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 452,
+      "sum": -85.435193,
+      "mean": -0.189016
+     },
+     "ETH": {
+      "n": 423,
+      "sum": -62.862309,
+      "mean": -0.148611
+     }
+    }
+   },
+   "V2-A": {
+    "funnel": {
+     "n_eligible_events": 3002,
+     "n_filled": 2998,
+     "outcome_mix_all": {
+      "event_end": 676,
+      "target2R": 846,
+      "stop": 1464,
+      "open_at_data_end": 4,
+      "timeout": 12
+     },
+     "outcome_mix_filled": {
+      "event_end": 676,
+      "target2R": 846,
+      "stop": 1464,
+      "timeout": 12
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 4,
+     "n_invalid_risk": 0,
+     "filled_by_event_trend_confirmed": {
+      "confirmed": 875,
+      "not_confirmed": 2123
+     },
+     "filled_sum_by_event_trend_confirmed": {
+      "confirmed": 643.995122,
+      "not_confirmed": -2281.768812
+     }
+    },
+    "scopes": {
+     "full": {
+      "n": 2998,
+      "sum": -1637.773691,
+      "mean": -0.546289,
+      "win_rate": 0.295864,
+      "avg_win": 1.425365,
+      "avg_loss": -1.374738,
+      "bootstrap": {
+       "n_clusters": 3002,
+       "sum_ci95": [
+        -1783.010518,
+        -1490.54106
+       ],
+       "mean_ci95": [
+        -0.594967,
+        -0.497217
+       ]
+      }
+     },
+     "y2023": {
+      "n": 659,
+      "sum": -431.791987,
+      "mean": -0.655223,
+      "win_rate": 0.277693,
+      "avg_win": 1.33229,
+      "avg_loss": -1.41933,
+      "bootstrap": {
+       "n_clusters": 660,
+       "sum_ci95": [
+        -497.646111,
+        -362.059221
+       ],
+       "mean_ci95": [
+        -0.75521,
+        -0.549015
+       ]
+      }
+     },
+     "y2024": {
+      "n": 788,
+      "sum": -384.519962,
+      "mean": -0.487969,
+      "win_rate": 0.296954,
+      "avg_win": 1.48699,
+      "avg_loss": -1.322158,
+      "bootstrap": {
+       "n_clusters": 789,
+       "sum_ci95": [
+        -456.559853,
+        -309.803411
+       ],
+       "mean_ci95": [
+        -0.579439,
+        -0.393294
+       ]
+      }
+     },
+     "y2025": {
+      "n": 827,
+      "sum": -447.583702,
+      "mean": -0.541214,
+      "win_rate": 0.288996,
+      "avg_win": 1.463503,
+      "avg_loss": -1.356056,
+      "bootstrap": {
+       "n_clusters": 829,
+       "sum_ci95": [
+        -524.671797,
+        -373.005011
+       ],
+       "mean_ci95": [
+        -0.635351,
+        -0.451231
+       ]
+      }
+     },
+     "y2026": {
+      "n": 724,
+      "sum": -373.878039,
+      "mean": -0.516406,
+      "win_rate": 0.319061,
+      "avg_win": 1.397216,
+      "avg_loss": -1.413053,
+      "bootstrap": {
+       "n_clusters": 724,
+       "sum_ci95": [
+        -448.612164,
+        -297.826275
+       ],
+       "mean_ci95": [
+        -0.61963,
+        -0.411362
+       ]
+      }
+     },
+     "w365": {
+      "n": 779,
+      "sum": -423.155438,
+      "mean": -0.543203,
+      "win_rate": 0.309371,
+      "avg_win": 1.397083,
+      "avg_loss": -1.412365,
+      "bootstrap": {
+       "n_clusters": 779,
+       "sum_ci95": [
+        -496.568782,
+        -350.343035
+       ],
+       "mean_ci95": [
+        -0.637444,
+        -0.449734
+       ]
+      }
+     },
+     "oos60": {
+      "n": 118,
+      "sum": -35.186228,
+      "mean": -0.298188,
+      "win_rate": 0.372881,
+      "avg_win": 1.502236,
+      "avg_loss": -1.368711,
+      "bootstrap": {
+       "n_clusters": 118,
+       "sum_ci95": [
+        -65.500821,
+        -2.759232
+       ],
+       "mean_ci95": [
+        -0.555092,
+        -0.023383
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 779,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.637444,
+      -0.449734
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.298188,
+     "item3_oos60_n": 118,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 1520,
+      "sum": -891.930978,
+      "mean": -0.586797
+     },
+     "ETH": {
+      "n": 1478,
+      "sum": -745.842713,
+      "mean": -0.50463
+     }
+    }
+   },
+   "V2-B": {
+    "funnel": {
+     "n_eligible_events": 875,
+     "n_filled": 768,
+     "outcome_mix_all": {
+      "trend_exit": 173,
+      "no_fill_trend_exit": 77,
+      "stop": 382,
+      "target2R": 192,
+      "no_fill_timeout": 30,
+      "timeout": 21
+     },
+     "outcome_mix_filled": {
+      "trend_exit": 173,
+      "stop": 382,
+      "target2R": 192,
+      "timeout": 21
+     },
+     "n_no_fill": 107,
+     "n_no_trigger": 0,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 768,
+      "sum": -170.813833,
+      "mean": -0.222414,
+      "win_rate": 0.351562,
+      "avg_win": 1.335065,
+      "avg_loss": -1.06683,
+      "bootstrap": {
+       "n_clusters": 875,
+       "sum_ci95": [
+        -237.884177,
+        -101.529389
+       ],
+       "mean_ci95": [
+        -0.31004,
+        -0.132433
+       ]
+      }
+     },
+     "y2023": {
+      "n": 132,
+      "sum": -23.738333,
+      "mean": -0.179836,
+      "win_rate": 0.348485,
+      "avg_win": 1.485307,
+      "avg_loss": -1.070494,
+      "bootstrap": {
+       "n_clusters": 152,
+       "sum_ci95": [
+        -53.59064,
+        5.964651
+       ],
+       "mean_ci95": [
+        -0.407976,
+        0.045463
+       ]
+      }
+     },
+     "y2024": {
+      "n": 215,
+      "sum": -56.468672,
+      "mean": -0.262645,
+      "win_rate": 0.334884,
+      "avg_win": 1.307964,
+      "avg_loss": -1.053441,
+      "bootstrap": {
+       "n_clusters": 238,
+       "sum_ci95": [
+        -91.697818,
+        -21.613504
+       ],
+       "mean_ci95": [
+        -0.425139,
+        -0.101281
+       ]
+      }
+     },
+     "y2025": {
+      "n": 230,
+      "sum": -62.885445,
+      "mean": -0.273415,
+      "win_rate": 0.343478,
+      "avg_win": 1.230536,
+      "avg_loss": -1.06025,
+      "bootstrap": {
+       "n_clusters": 267,
+       "sum_ci95": [
+        -98.129693,
+        -26.833083
+       ],
+       "mean_ci95": [
+        -0.426415,
+        -0.116419
+       ]
+      }
+     },
+     "y2026": {
+      "n": 191,
+      "sum": -27.721383,
+      "mean": -0.145138,
+      "win_rate": 0.382199,
+      "avg_win": 1.380241,
+      "avg_loss": -1.088805,
+      "bootstrap": {
+       "n_clusters": 218,
+       "sum_ci95": [
+        -62.238183,
+        7.216011
+       ],
+       "mean_ci95": [
+        -0.324173,
+        0.037547
+       ]
+      }
+     },
+     "w365": {
+      "n": 202,
+      "sum": -32.086369,
+      "mean": -0.158843,
+      "win_rate": 0.381188,
+      "avg_win": 1.362208,
+      "avg_loss": -1.095811,
+      "bootstrap": {
+       "n_clusters": 229,
+       "sum_ci95": [
+        -67.481016,
+        3.892882
+       ],
+       "mean_ci95": [
+        -0.3329,
+        0.019271
+       ]
+      }
+     },
+     "oos60": {
+      "n": 27,
+      "sum": 2.973923,
+      "mean": 0.110145,
+      "win_rate": 0.518519,
+      "avg_win": 1.197987,
+      "avg_loss": -1.061376,
+      "bootstrap": {
+       "n_clusters": 32,
+       "sum_ci95": [
+        -9.773775,
+        16.379171
+       ],
+       "mean_ci95": [
+        -0.363727,
+        0.601303
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 202,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.3329,
+      0.019271
+     ],
+     "item3_oos60_mean_gt_0": true,
+     "item3_oos60_mean": 0.110145,
+     "item3_oos60_n": 27,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 399,
+      "sum": -104.572111,
+      "mean": -0.262085
+     },
+     "ETH": {
+      "n": 369,
+      "sum": -66.241722,
+      "mean": -0.179517
+     }
+    }
+   },
+   "V2-C": {
+    "funnel": {
+     "n_eligible_events": 875,
+     "n_filled": 271,
+     "outcome_mix_all": {
+      "no_trigger": 603,
+      "target2R": 78,
+      "stop": 90,
+      "trend_exit": 102,
+      "timeout": 1,
+      "no_fill_gap_stop": 1
+     },
+     "outcome_mix_filled": {
+      "target2R": 78,
+      "stop": 90,
+      "trend_exit": 102,
+      "timeout": 1
+     },
+     "n_no_fill": 1,
+     "n_no_trigger": 603,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 271,
+      "sum": 22.505073,
+      "mean": 0.083045,
+      "win_rate": 0.398524,
+      "avg_win": 1.449426,
+      "avg_loss": -0.822288,
+      "bootstrap": {
+       "n_clusters": 875,
+       "sum_ci95": [
+        -16.31683,
+        61.951376
+       ],
+       "mean_ci95": [
+        -0.061238,
+        0.228326
+       ]
+      }
+     },
+     "y2023": {
+      "n": 42,
+      "sum": 8.648458,
+      "mean": 0.205916,
+      "win_rate": 0.47619,
+      "avg_win": 1.418138,
+      "avg_loss": -0.896105,
+      "bootstrap": {
+       "n_clusters": 152,
+       "sum_ci95": [
+        -7.356626,
+        24.987992
+       ],
+       "mean_ci95": [
+        -0.179888,
+        0.596883
+       ]
+      }
+     },
+     "y2024": {
+      "n": 69,
+      "sum": 4.050813,
+      "mean": 0.058707,
+      "win_rate": 0.362319,
+      "avg_win": 1.537006,
+      "avg_loss": -0.781235,
+      "bootstrap": {
+       "n_clusters": 238,
+       "sum_ci95": [
+        -15.254953,
+        24.807257
+       ],
+       "mean_ci95": [
+        -0.223456,
+        0.35722
+       ]
+      }
+     },
+     "y2025": {
+      "n": 88,
+      "sum": -8.011322,
+      "mean": -0.091038,
+      "win_rate": 0.318182,
+      "avg_win": 1.51269,
+      "avg_loss": -0.839444,
+      "bootstrap": {
+       "n_clusters": 267,
+       "sum_ci95": [
+        -28.56081,
+        13.765722
+       ],
+       "mean_ci95": [
+        -0.330084,
+        0.16115
+       ]
+      }
+     },
+     "y2026": {
+      "n": 72,
+      "sum": 17.817124,
+      "mean": 0.24746,
+      "win_rate": 0.486111,
+      "avg_win": 1.354135,
+      "avg_loss": -0.799394,
+      "bootstrap": {
+       "n_clusters": 218,
+       "sum_ci95": [
+        -3.558387,
+        38.950384
+       ],
+       "mean_ci95": [
+        -0.050193,
+        0.532441
+       ]
+      }
+     },
+     "w365": {
+      "n": 73,
+      "sum": 16.724623,
+      "mean": 0.229104,
+      "win_rate": 0.479452,
+      "avg_win": 1.354135,
+      "avg_loss": -0.807108,
+      "bootstrap": {
+       "n_clusters": 229,
+       "sum_ci95": [
+        -3.473731,
+        37.819336
+       ],
+       "mean_ci95": [
+        -0.04692,
+        0.518982
+       ]
+      }
+     },
+     "oos60": {
+      "n": 14,
+      "sum": 2.913029,
+      "mean": 0.208074,
+      "win_rate": 0.357143,
+      "avg_win": 1.885044,
+      "avg_loss": -0.723577,
+      "bootstrap": {
+       "n_clusters": 32,
+       "sum_ci95": [
+        -6.237454,
+        12.512778
+       ],
+       "mean_ci95": [
+        -0.46713,
+        0.893406
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 73,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.04692,
+      0.518982
+     ],
+     "item3_oos60_mean_gt_0": true,
+     "item3_oos60_mean": 0.208074,
+     "item3_oos60_n": 14,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 148,
+      "sum": 3.796698,
+      "mean": 0.025653
+     },
+     "ETH": {
+      "n": 123,
+      "sum": 18.708375,
+      "mean": 0.152101
+     }
+    }
+   },
+   "V2-D": {
+    "funnel": {
+     "n_eligible_events": 875,
+     "n_filled": 201,
+     "outcome_mix_all": {
+      "no_trigger": 674,
+      "stop": 99,
+      "trend_exit": 43,
+      "target2R": 59
+     },
+     "outcome_mix_filled": {
+      "stop": 99,
+      "trend_exit": 43,
+      "target2R": 59
+     },
+     "n_no_fill": 0,
+     "n_no_trigger": 674,
+     "n_open_at_data_end": 0,
+     "n_invalid_risk": 0
+    },
+    "scopes": {
+     "full": {
+      "n": 201,
+      "sum": -31.492113,
+      "mean": -0.156677,
+      "win_rate": 0.328358,
+      "avg_win": 1.640783,
+      "avg_loss": -1.035436,
+      "bootstrap": {
+       "n_clusters": 875,
+       "sum_ci95": [
+        -68.671779,
+        6.550131
+       ],
+       "mean_ci95": [
+        -0.337047,
+        0.033706
+       ]
+      }
+     },
+     "y2023": {
+      "n": 57,
+      "sum": -16.325723,
+      "mean": -0.286416,
+      "win_rate": 0.263158,
+      "avg_win": 1.807511,
+      "avg_loss": -1.034247,
+      "bootstrap": {
+       "n_clusters": 152,
+       "sum_ci95": [
+        -35.539776,
+        3.299824
+       ],
+       "mean_ci95": [
+        -0.616587,
+        0.061678
+       ]
+      }
+     },
+     "y2024": {
+      "n": 38,
+      "sum": 1.883296,
+      "mean": 0.04956,
+      "win_rate": 0.394737,
+      "avg_win": 1.636679,
+      "avg_loss": -0.985517,
+      "bootstrap": {
+       "n_clusters": 238,
+       "sum_ci95": [
+        -14.237695,
+        18.469769
+       ],
+       "mean_ci95": [
+        -0.379958,
+        0.491498
+       ]
+      }
+     },
+     "y2025": {
+      "n": 43,
+      "sum": -7.737565,
+      "mean": -0.179943,
+      "win_rate": 0.302326,
+      "avg_win": 1.475919,
+      "avg_loss": -0.897484,
+      "bootstrap": {
+       "n_clusters": 267,
+       "sum_ci95": [
+        -23.088481,
+        7.596887
+       ],
+       "mean_ci95": [
+        -0.539718,
+        0.185506
+       ]
+      }
+     },
+     "y2026": {
+      "n": 63,
+      "sum": -9.312122,
+      "mean": -0.147811,
+      "win_rate": 0.365079,
+      "avg_win": 1.627909,
+      "avg_loss": -1.168851,
+      "bootstrap": {
+       "n_clusters": 218,
+       "sum_ci95": [
+        -31.253855,
+        11.878842
+       ],
+       "mean_ci95": [
+        -0.493665,
+        0.193133
+       ]
+      }
+     },
+     "w365": {
+      "n": 63,
+      "sum": -9.312122,
+      "mean": -0.147811,
+      "win_rate": 0.365079,
+      "avg_win": 1.627909,
+      "avg_loss": -1.168851,
+      "bootstrap": {
+       "n_clusters": 229,
+       "sum_ci95": [
+        -31.099106,
+        13.248679
+       ],
+       "mean_ci95": [
+        -0.498468,
+        0.217297
+       ]
+      }
+     },
+     "oos60": {
+      "n": 9,
+      "sum": -7.267146,
+      "mean": -0.807461,
+      "win_rate": 0.111111,
+      "avg_win": 1.945034,
+      "avg_loss": -1.151523,
+      "bootstrap": {
+       "n_clusters": 32,
+       "sum_ci95": [
+        -14.921656,
+        0.269223
+       ],
+       "mean_ci95": [
+        -1.431616,
+        0.034966
+       ]
+      }
+     }
+    },
+    "s2": {
+     "w365_window": "entry_close > 2025-12-05T02:00:00Z",
+     "oos60_window": "entry_close > 2026-10-06T02:00:00Z",
+     "item1_w365_n_ge_30": true,
+     "item1_w365_n": 63,
+     "item2_w365_mean_ci_lower_gt_0": false,
+     "item2_w365_mean_ci95": [
+      -0.498468,
+      0.217297
+     ],
+     "item3_oos60_mean_gt_0": false,
+     "item3_oos60_mean": -0.807461,
+     "item3_oos60_n": 9,
+     "pass_all": false
+    },
+    "by_coin_full": {
+     "BTC": {
+      "n": 107,
+      "sum": -22.413829,
+      "mean": -0.209475
+     },
+     "ETH": {
+      "n": 94,
+      "sum": -9.078284,
+      "mean": -0.096577
+     }
+    }
+   }
+  }
+ },
+ "case_20261203": {
+  "window_start_utc": "2026-12-03T00:00:00Z",
+  "window_end_utc": "2026-12-05T02:00:00Z",
+  "events": {
+   "tr48": {
+    "BTC": [
+     {
+      "sm_event_id": "BTC-tr48-SM08090",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-03T04:45:00Z",
+      "bo_open_utc": "2026-12-03T04:30:00Z",
+      "edge": 59260.6,
+      "other_edge": 59433.2,
+      "atr0": 190.057143,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-03T14:30:00Z",
+      "exit_close_utc": null,
+      "outcome": "EXPIRE",
+      "exit_reason": "expire40",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-tr48-SM08091",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-03T18:30:00Z",
+      "bo_open_utc": "2026-12-03T18:15:00Z",
+      "edge": 52169.6,
+      "other_edge": 55029.5,
+      "atr0": 659.121429,
+      "retest_first_close_utc": "2026-12-03T18:45:00Z",
+      "trend_close_utc": "2026-12-03T19:30:00Z",
+      "trend_open_utc": "2026-12-03T19:15:00Z",
+      "event_end_close_utc": "2026-12-03T20:15:00Z",
+      "exit_close_utc": "2026-12-03T20:30:00Z",
+      "outcome": "TREND_EXIT",
+      "exit_reason": "reclaim2",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-tr48-SM08092",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T07:15:00Z",
+      "bo_open_utc": "2026-12-04T07:00:00Z",
+      "edge": 51356.1,
+      "other_edge": 52657.8,
+      "atr0": 518.721429,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T07:15:00Z",
+      "exit_close_utc": null,
+      "outcome": "RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-tr48-SM08093",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T08:00:00Z",
+      "bo_open_utc": "2026-12-04T07:45:00Z",
+      "edge": 51356.1,
+      "other_edge": 52655.0,
+      "atr0": 566.45,
+      "retest_first_close_utc": "2026-12-04T08:45:00Z",
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T10:15:00Z",
+      "exit_close_utc": null,
+      "outcome": "LATE_RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-tr48-SM08094",
+      "dir": "UP",
+      "bo_close_utc": "2026-12-04T12:30:00Z",
+      "bo_open_utc": "2026-12-04T12:15:00Z",
+      "edge": 51888.0,
+      "other_edge": 50938.2,
+      "atr0": 529.871429,
+      "retest_first_close_utc": "2026-12-04T13:00:00Z",
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T13:00:00Z",
+      "exit_close_utc": null,
+      "outcome": "RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-tr48-SM08095",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T15:30:00Z",
+      "bo_open_utc": "2026-12-04T15:15:00Z",
+      "edge": 51717.2,
+      "other_edge": 52735.6,
+      "atr0": 639.621429,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-05T01:15:00Z",
+      "exit_close_utc": null,
+      "outcome": "EXPIRE",
+      "exit_reason": "expire40",
+      "active_at_window_start": false
+     }
+    ],
+    "ETH": [
+     {
+      "sm_event_id": "ETH-tr48-SM07819",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-03T04:45:00Z",
+      "bo_open_utc": "2026-12-03T04:30:00Z",
+      "edge": 1657.66,
+      "other_edge": 1670.65,
+      "atr0": 5.571429,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-03T14:30:00Z",
+      "exit_close_utc": null,
+      "outcome": "EXPIRE",
+      "exit_reason": "expire40",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-tr48-SM07820",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T02:45:00Z",
+      "bo_open_utc": "2026-12-04T02:30:00Z",
+      "edge": 1594.49,
+      "other_edge": 1626.96,
+      "atr0": 12.077857,
+      "retest_first_close_utc": "2026-12-04T03:00:00Z",
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T03:00:00Z",
+      "exit_close_utc": null,
+      "outcome": "RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-tr48-SM07821",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T05:00:00Z",
+      "bo_open_utc": "2026-12-04T04:45:00Z",
+      "edge": 1584.0,
+      "other_edge": 1603.85,
+      "atr0": 10.859286,
+      "retest_first_close_utc": "2026-12-04T10:30:00Z",
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T12:15:00Z",
+      "exit_close_utc": null,
+      "outcome": "LATE_RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     }
+    ]
+   },
+   "roll40": {
+    "BTC": [
+     {
+      "sm_event_id": "BTC-roll40-SM05309",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-03T05:00:00Z",
+      "bo_open_utc": "2026-12-03T04:45:00Z",
+      "edge": 58750.0,
+      "other_edge": 59829.3,
+      "atr0": 186.185714,
+      "retest_first_close_utc": "2026-12-03T05:15:00Z",
+      "trend_close_utc": "2026-12-03T05:30:00Z",
+      "trend_open_utc": "2026-12-03T05:15:00Z",
+      "event_end_close_utc": "2026-12-04T11:00:00Z",
+      "exit_close_utc": "2026-12-04T11:15:00Z",
+      "outcome": "TREND_EXIT",
+      "exit_reason": "struct_rev",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "BTC-roll40-SM05310",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T18:15:00Z",
+      "bo_open_utc": "2026-12-04T18:00:00Z",
+      "edge": 50068.0,
+      "other_edge": 52735.6,
+      "atr0": 512.107143,
+      "retest_first_close_utc": "2026-12-04T18:30:00Z",
+      "trend_close_utc": "2026-12-04T19:00:00Z",
+      "trend_open_utc": "2026-12-04T18:45:00Z",
+      "event_end_close_utc": "2026-12-05T02:00:00Z",
+      "exit_close_utc": null,
+      "outcome": "OPEN",
+      "exit_reason": "data_end",
+      "active_at_window_start": false
+     }
+    ],
+    "ETH": [
+     {
+      "sm_event_id": "ETH-roll40-SM05136",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-03T05:30:00Z",
+      "bo_open_utc": "2026-12-03T05:15:00Z",
+      "edge": 1636.03,
+      "other_edge": 1680.42,
+      "atr0": 7.987857,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-03T15:15:00Z",
+      "exit_close_utc": null,
+      "outcome": "EXPIRE",
+      "exit_reason": "expire40",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-roll40-SM05137",
+      "dir": "UP",
+      "bo_close_utc": "2026-12-03T21:30:00Z",
+      "bo_open_utc": "2026-12-03T21:15:00Z",
+      "edge": 1627.87,
+      "other_edge": 1478.0,
+      "atr0": 22.414286,
+      "retest_first_close_utc": "2026-12-03T21:45:00Z",
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-03T23:00:00Z",
+      "exit_close_utc": null,
+      "outcome": "LATE_RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-roll40-SM05138",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T06:00:00Z",
+      "bo_open_utc": "2026-12-04T05:45:00Z",
+      "edge": 1563.33,
+      "other_edge": 1664.64,
+      "atr0": 11.631429,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T06:30:00Z",
+      "exit_close_utc": null,
+      "outcome": "RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-roll40-SM05139",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T20:30:00Z",
+      "bo_open_utc": "2026-12-04T20:15:00Z",
+      "edge": 1527.28,
+      "other_edge": 1597.51,
+      "atr0": 15.424286,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-04T20:30:00Z",
+      "exit_close_utc": null,
+      "outcome": "RECLAIM",
+      "exit_reason": "reclaim",
+      "active_at_window_start": false
+     },
+     {
+      "sm_event_id": "ETH-roll40-SM05140",
+      "dir": "DN",
+      "bo_close_utc": "2026-12-04T22:45:00Z",
+      "bo_open_utc": "2026-12-04T22:30:00Z",
+      "edge": 1492.84,
+      "other_edge": 1597.51,
+      "atr0": 20.427143,
+      "retest_first_close_utc": null,
+      "trend_close_utc": null,
+      "trend_open_utc": null,
+      "event_end_close_utc": "2026-12-05T02:00:00Z",
+      "exit_close_utc": null,
+      "outcome": "OPEN",
+      "exit_reason": "data_end",
+      "active_at_window_start": false
+     }
+    ]
+   }
+  },
+  "trades": {
+   "tr48": {
+    "V1": {
+     "n_records": 1,
+     "n_filled": 1,
+     "sum_net_b": -1.061935,
+     "trades": [
+      {
+       "sm_event_id": "BTC-tr48-SM08091",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T19:30:00Z",
+       "entry": 51396.1,
+       "stop": 52337.282143,
+       "target": 49513.735714,
+       "risk": 941.182143,
+       "outcome": "stop",
+       "exit_close_utc": "2026-12-03T20:15:00Z",
+       "r_gross": -1.0,
+       "net_b": -1.061935,
+       "hold_hours": 0.75,
+       "event_outcome": "TREND_EXIT"
+      }
+     ]
+    },
+    "V2-A": {
+     "n_records": 5,
+     "n_filled": 5,
+     "sum_net_b": 0.708111,
+     "trades": [
+      {
+       "sm_event_id": "BTC-tr48-SM08091",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T18:45:00Z",
+       "entry": 52140.1,
+       "stop": 52401.19,
+       "target": 51617.92,
+       "risk": 261.09,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-03T19:15:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.774127,
+       "hold_hours": 0.5,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-tr48-SM08093",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T08:45:00Z",
+       "entry": 50737.8,
+       "stop": 51715.231429,
+       "target": 48782.937143,
+       "risk": 977.431429,
+       "outcome": "stop",
+       "exit_close_utc": "2026-12-04T10:30:00Z",
+       "r_gross": -1.0,
+       "net_b": -1.059523,
+       "hold_hours": 1.75,
+       "event_outcome": "LATE_RECLAIM"
+      },
+      {
+       "sm_event_id": "BTC-tr48-SM08094",
+       "coin": "BTC",
+       "dir": "UP",
+       "entry_close_utc": "2026-12-04T13:00:00Z",
+       "entry": 51957.0,
+       "stop": 51691.9125,
+       "target": 52487.175,
+       "risk": 265.0875,
+       "outcome": "event_end",
+       "exit_close_utc": "2026-12-04T13:15:00Z",
+       "r_gross": -0.339133,
+       "net_b": -0.560206,
+       "hold_hours": 0.25,
+       "event_outcome": "RECLAIM"
+      },
+      {
+       "sm_event_id": "ETH-tr48-SM07820",
+       "coin": "ETH",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T03:00:00Z",
+       "entry": 1589.69,
+       "stop": 1598.5665,
+       "target": 1571.937,
+       "risk": 8.8765,
+       "outcome": "stop",
+       "exit_close_utc": "2026-12-04T03:15:00Z",
+       "r_gross": -1.0,
+       "net_b": -1.202,
+       "hold_hours": 0.25,
+       "event_outcome": "RECLAIM"
+      },
+      {
+       "sm_event_id": "ETH-tr48-SM07821",
+       "coin": "ETH",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T10:30:00Z",
+       "entry": 1583.51,
+       "stop": 1590.841643,
+       "target": 1568.846714,
+       "risk": 7.331643,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-04T11:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.755712,
+       "hold_hours": 0.5,
+       "event_outcome": "LATE_RECLAIM"
+      }
+     ]
+    },
+    "V2-B": {
+     "n_records": 1,
+     "n_filled": 1,
+     "sum_net_b": -1.067872,
+     "trades": [
+      {
+       "sm_event_id": "BTC-tr48-SM08091",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T19:45:00Z",
+       "entry": 51450.3,
+       "stop": 52307.691071,
+       "target": 49735.517857,
+       "risk": 857.391071,
+       "outcome": "stop",
+       "exit_close_utc": "2026-12-03T20:15:00Z",
+       "r_gross": -1.0,
+       "net_b": -1.067872,
+       "hold_hours": 0.5,
+       "event_outcome": "TREND_EXIT"
+      }
+     ]
+    },
+    "V2-C": {
+     "n_records": 1,
+     "n_filled": 0,
+     "sum_net_b": 0.0,
+     "trades": [
+      {
+       "sm_event_id": "BTC-tr48-SM08091",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T19:30:00Z",
+       "entry": 51396.1,
+       "stop": 51396.1,
+       "target": 51396.1,
+       "risk": null,
+       "outcome": "no_trigger",
+       "exit_close_utc": null,
+       "r_gross": null,
+       "net_b": null,
+       "hold_hours": null,
+       "event_outcome": "TREND_EXIT"
+      }
+     ]
+    },
+    "V2-D": {
+     "n_records": 1,
+     "n_filled": 0,
+     "sum_net_b": 0.0,
+     "trades": [
+      {
+       "sm_event_id": "BTC-tr48-SM08091",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T19:30:00Z",
+       "entry": 51396.1,
+       "stop": 51396.1,
+       "target": 51396.1,
+       "risk": null,
+       "outcome": "no_trigger",
+       "exit_close_utc": null,
+       "r_gross": null,
+       "net_b": null,
+       "hold_hours": null,
+       "event_outcome": "TREND_EXIT"
+      }
+     ]
+    }
+   },
+   "roll40": {
+    "V1": {
+     "n_records": 2,
+     "n_filled": 2,
+     "sum_net_b": 3.89883,
+     "trades": [
+      {
+       "sm_event_id": "BTC-roll40-SM05309",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T05:30:00Z",
+       "entry": 57510.5,
+       "stop": 58781.380714,
+       "target": 54968.738571,
+       "risk": 1270.880714,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-03T09:45:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.946696,
+       "hold_hours": 4.25,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-roll40-SM05310",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T19:00:00Z",
+       "entry": 48975.0,
+       "stop": 50177.018571,
+       "target": 46570.962857,
+       "risk": 1202.018571,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-04T23:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.952134,
+       "hold_hours": 4.0,
+       "event_outcome": "OPEN"
+      }
+     ]
+    },
+    "V2-A": {
+     "n_records": 3,
+     "n_filled": 3,
+     "sum_net_b": 2.850191,
+     "trades": [
+      {
+       "sm_event_id": "BTC-roll40-SM05309",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T05:15:00Z",
+       "entry": 58600.3,
+       "stop": 58816.2525,
+       "target": 58168.395,
+       "risk": 215.9525,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-03T05:30:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.693929,
+       "hold_hours": 0.25,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-roll40-SM05310",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T18:30:00Z",
+       "entry": 49733.8,
+       "stop": 50248.9925,
+       "target": 48703.415,
+       "risk": 515.1925,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-04T20:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.889608,
+       "hold_hours": 1.5,
+       "event_outcome": "OPEN"
+      },
+      {
+       "sm_event_id": "ETH-roll40-SM05137",
+       "coin": "ETH",
+       "dir": "UP",
+       "entry_close_utc": "2026-12-03T21:45:00Z",
+       "entry": 1642.09,
+       "stop": 1620.02975,
+       "target": 1686.2105,
+       "risk": 22.06025,
+       "outcome": "event_end",
+       "exit_close_utc": "2026-12-03T23:15:00Z",
+       "r_gross": -0.648225,
+       "net_b": -0.733347,
+       "hold_hours": 1.5,
+       "event_outcome": "LATE_RECLAIM"
+      }
+     ]
+    },
+    "V2-B": {
+     "n_records": 2,
+     "n_filled": 1,
+     "sum_net_b": 1.931981,
+     "trades": [
+      {
+       "sm_event_id": "BTC-roll40-SM05309",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T05:30:00Z",
+       "entry": 58466.0,
+       "stop": 58767.990357,
+       "target": 57862.019286,
+       "risk": 301.990357,
+       "outcome": "no_fill_timeout",
+       "exit_close_utc": null,
+       "r_gross": null,
+       "net_b": null,
+       "hold_hours": null,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-roll40-SM05310",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T19:15:00Z",
+       "entry": 49321.9,
+       "stop": 50151.109286,
+       "target": 47663.481429,
+       "risk": 829.209286,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-04T20:45:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.931981,
+       "hold_hours": 1.5,
+       "event_outcome": "OPEN"
+      }
+     ]
+    },
+    "V2-C": {
+     "n_records": 2,
+     "n_filled": 2,
+     "sum_net_b": 3.923381,
+     "trades": [
+      {
+       "sm_event_id": "BTC-roll40-SM05309",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T09:00:00Z",
+       "entry": 56015.7,
+       "stop": 57656.583571,
+       "target": 52733.932857,
+       "risk": 1640.883571,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-03T10:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.961175,
+       "hold_hours": 1.0,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-roll40-SM05310",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T23:00:00Z",
+       "entry": 47456.0,
+       "stop": 48868.330714,
+       "target": 44631.338571,
+       "risk": 1412.330714,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-04T23:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.962205,
+       "hold_hours": 0.0,
+       "event_outcome": "OPEN"
+      }
+     ]
+    },
+    "V2-D": {
+     "n_records": 2,
+     "n_filled": 1,
+     "sum_net_b": 1.945034,
+     "trades": [
+      {
+       "sm_event_id": "BTC-roll40-SM05309",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-03T09:30:00Z",
+       "entry": 55358.4,
+       "stop": 56497.521429,
+       "target": 53080.157143,
+       "risk": 1139.121429,
+       "outcome": "target2R",
+       "exit_close_utc": "2026-12-03T10:00:00Z",
+       "r_gross": 2.0,
+       "net_b": 1.945034,
+       "hold_hours": 0.5,
+       "event_outcome": "TREND_EXIT"
+      },
+      {
+       "sm_event_id": "BTC-roll40-SM05310",
+       "coin": "BTC",
+       "dir": "DN",
+       "entry_close_utc": "2026-12-04T19:00:00Z",
+       "entry": 48975.0,
+       "stop": 48975.0,
+       "target": 48975.0,
+       "risk": null,
+       "outcome": "no_trigger",
+       "exit_close_utc": null,
+       "r_gross": null,
+       "net_b": null,
+       "hold_hours": null,
+       "event_outcome": "OPEN"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "failures": []
+}
