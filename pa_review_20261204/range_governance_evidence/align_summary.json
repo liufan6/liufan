@@ -1,0 +1,30 @@
+{
+  "range_n": 133,
+  "ledger_range": {
+    "n": 133,
+    "gross": 13.558,
+    "cost": 33.387,
+    "net": -19.829
+  },
+  "ledger_all": {
+    "n": 154,
+    "gross": 24.927,
+    "cost": 37.11,
+    "net": -12.183
+  },
+  "replica_range": {
+    "n": 133,
+    "gross": 18.277,
+    "cost": 35.059,
+    "net": -16.782
+  },
+  "replica_all": {
+    "n": 154,
+    "gross": 29.491,
+    "cost": 38.972,
+    "net": -9.481
+  },
+  "bridge_reason_diff_n": 30,
+  "bridge_reason_diff_sum": 2.832,
+  "bridge_same_sum": -0.13
+}
